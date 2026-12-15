@@ -2,6 +2,8 @@ package easy
 
 // https://leetcode.cn/problems/move-zeroes
 
+// related: https://leetcode.cn/problems/remove-element/
+
 func moveZeroes(nums []int) {
 	k := removeZero(nums)
 	for i := k; i < len(nums); i++ {

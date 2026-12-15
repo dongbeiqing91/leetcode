@@ -3,14 +3,15 @@ package easy
 // https://leetcode.cn/problems/pascals-triangle/
 
 func generate(numRows int) [][]int {
-	res := make([][]int, numRows)
-	for row := range res {
-		res[row] = make([]int, row+1)
-		res[row][0] = 1
-		res[row][row] = 1
-		for i := 1; i < row; i++ {
-			res[row][i] = res[row-1][i-1] + res[row-1][i]
+	var res [][]int
+	for i := 0; i < numRows; i++ {
+		line := make([]int, i+1)
+		line[0] = 1
+		line[i] = 1
+		for j := 1; j < i; j++ {
+			line[j] = res[i-1][j-1] + res[i-1][j]
 		}
+		res = append(res, line)
 	}
 	return res
 }
