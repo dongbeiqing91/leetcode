@@ -2,16 +2,18 @@ package medium
 
 // https://leetcode.cn/problems/3sum
 
-import "sort"
+import (
+	"sort"
+)
 
 func threeSum(nums []int) [][]int {
 	sort.Ints(nums)
-	return nSumTarget(nums, 3, 0, 0)
+	return nSum(nums, 3, 0, 0)
 }
 
-func nSumTarget(nums []int, n, start, target int) [][]int {
-	numsLen := len(nums)
+func nSum(nums []int, n int, start int, target int) [][]int {
 	var res [][]int
+	numsLen := len(nums)
 	if n < 2 || numsLen < n {
 		return [][]int{}
 	}
@@ -23,28 +25,28 @@ func nSumTarget(nums []int, n, start, target int) [][]int {
 			if sum < target {
 				left++
 				continue
-			} 
+			}
 			if sum > target {
-				right --
+				right--
 				continue
 			}
-			arr := []int{left, right}
+			arr := []int{nums[left], nums[right]}
 			res = append(res, arr)
 			left++
 			right--
-			for left < right && nums[right] == nums[right + 1] {
-				right--
-			}
-			for left < right && nums[left] == nums[left - 1] {
+			for left < right && nums[left] == nums[left-1] {
 				left++
+			}
+			for left < right && nums[right] == nums[right+1] {
+				right--
 			}
 		}
 	} else {
-		for i:= start; i<numsLen; i++ {
-			if i > start && nums[i] == nums[i-1] {
+		for i := start; i < numsLen; i++ {
+			if i != start && nums[i] == nums[i-1] {
 				continue
 			}
-			arr := nSumTarget(nums, n-1, i+1, target - nums[i])
+			arr := nSum(nums, n-1, i+1, target-nums[i])
 			for _, item := range arr {
 				newArr := append(item, nums[i])
 				res = append(res, newArr)
