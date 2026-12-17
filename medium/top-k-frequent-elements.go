@@ -2,7 +2,10 @@ package medium
 
 // https://leetcode.cn/problems/top-k-frequent-elements/
 
-import "container/heap"
+import (
+	"container/heap"
+	"sort"
+)
 
 func topKFrequent(nums []int, k int) []int {
 	m := make(map[int]int)
@@ -60,4 +63,21 @@ func (p *PriorityQueue) Pop() any {
 type Element struct {
 	value int
 	count int
+}
+
+////////
+
+func topKFrequentSort(nums []int, k int) []int {
+	freq := map[int]int{}
+	var list []int
+	for _, num := range nums {
+		if freq[num] == 0 {
+			list = append(list, num)
+		}
+		freq[num]++
+	}
+	sort.Slice(list, func(i, j int) bool {
+		return freq[list[i]] > freq[list[j]]
+	})
+	return list[0:k]
 }
